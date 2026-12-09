@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { 
-  Home, 
-  CloudSun, 
-  Sprout, 
-  BookOpen, 
-  Award, 
-  User, 
+import {
+  Home,
+  CloudSun,
+  Sprout,
+  BookOpen,
+  Award,
+  User,
   LogOut,
   Menu,
   X,
@@ -23,27 +23,27 @@ const Navbar = () => {
   const { user, userType, logout } = useAuth();
 
   const navItems = [
-  { name: 'Home', path: '/', icon: Home },
-  { name: 'Weather', path: '/weather', icon: CloudSun },
-  { name: 'Agriculture', path: '/agriculture', icon: Sprout },
-  { name: 'Knowledge Hub', path: '/knowledge', icon: BookOpen },
-  { name: 'Schemes', path: '/schemes', icon: Award },
-];
+    { name: 'Home', path: '/', icon: Home },
+    { name: 'Weather', path: '/weather', icon: CloudSun },
+    { name: 'Agriculture', path: '/agriculture', icon: Sprout },
+    { name: 'Knowledge Hub', path: '/knowledge', icon: BookOpen },
+    { name: 'Schemes', path: '/schemes', icon: Award },
+  ];
 
   const isActive = (path) => location.pathname === path;
 
   const handleLogout = async () => {
     await logout();
-    window.location.href = '/login';
+    window.location.href = '/';
   };
 
   if (userType === 'admin') {
-  navItems.push({ 
-    name: 'Admin Dashboard', 
-    path: '/admin/dashboard', 
-    icon: Settings 
-  });
-}
+    navItems.push({
+      name: 'Admin Dashboard',
+      path: '/admin/dashboard',
+      icon: Settings
+    });
+  }
   return (
     <nav className="bg-white/80 backdrop-blur-lg shadow-lg border-b border-gray-100 sticky top-0 z-50">
       <div className="container-custom">
@@ -66,11 +66,10 @@ const Navbar = () => {
                 <Link
                   key={item.name}
                   to={item.path}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-200 ${
-                    isActive(item.path)
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-200 ${isActive(item.path)
                       ? 'bg-primary-50 text-primary-600 border border-primary-100'
                       : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                  }`}
+                    }`}
                 >
                   <Icon className="h-5 w-5" />
                   <span className="font-medium">{item.name}</span>
@@ -150,18 +149,17 @@ const Navbar = () => {
                     key={item.name}
                     to={item.path}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center space-x-3 px-4 py-3 rounded-xl ${
-                      isActive(item.path)
+                    className={`flex items-center space-x-3 px-4 py-3 rounded-xl ${isActive(item.path)
                         ? 'bg-primary-50 text-primary-600 border border-primary-100'
                         : 'text-gray-600 hover:bg-gray-50'
-                    }`}
+                      }`}
                   >
                     <Icon className="h-5 w-5" />
                     <span className="font-medium">{item.name}</span>
                   </Link>
                 );
               })}
-              
+
               {user ? (
                 <button
                   onClick={handleLogout}
