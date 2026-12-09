@@ -3,7 +3,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Eye, PlayCircle, FileText, ChevronRight } from 'lucide-react';
 
+
 const KnowledgeCard = ({ item }) => {
+    const API_URL = import.meta.env.VITE_API_URL;
+    const BACKEND_URL = API_URL.replace(/\/api\/?$/, '');   
     const isVideo = item.mediaType === 'video';
 
     const handleClick = (e) => {
@@ -23,13 +26,16 @@ const KnowledgeCard = ({ item }) => {
         <Link onClick={handleClick} to={`/knowledge/${item._id}`} className="card group hover:shadow-xl transition-all duration-300">
             <div className="relative overflow-hidden rounded-t-2xl">
                 <img
-                    src={item.thumbnailUrl
-                        ? `http://localhost:8000${item.thumbnailUrl}`
-                        : '/default-thumbnail.jpg'
-                    }
-                    alt={item.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+    src={
+        item.thumbnailUrl
+            ? item.thumbnailUrl.startsWith('http')
+                ? item.thumbnailUrl
+                : `${BACKEND_URL}${item.thumbnailUrl}`
+            : '/default-thumbnail.jpg'
+    }
+    alt={item.title}
+    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+/>
                 <div className="absolute top-4 left-4">
                     <div className={`px-3 py-1 rounded-full text-sm font-medium ${isVideo
                             ? 'bg-red-100 text-red-800'
