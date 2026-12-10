@@ -20,7 +20,12 @@ class WeatherService {
             );
             return this.formatCurrentWeather(response.data, latitude, longitude);
         } catch (error) {
-            console.error('Weather API Error:', error.message);
+             console.error("Weather API Error:", {
+                message: error.message,
+                status: error.response?.status,
+                response: error.response?.data
+            });
+
             throw new Error('Failed to fetch weather data');
         }
     }
@@ -44,8 +49,13 @@ class WeatherService {
             );
             return this.formatForecastData(response.data);
         } catch (error) {
-            console.error('Forecast API Error:', error.message);
-            throw new Error('Failed to fetch weather forecast');
+             console.error("Weather API Error:", {
+                message: error.message,
+                status: error.response?.status,
+                response: error.response?.data
+            });
+
+            throw new Error('Failed to fetch weather data');
         }
     }
 
