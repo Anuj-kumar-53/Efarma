@@ -29,18 +29,38 @@ import CreateSchemePage from './pages/admin/CreateSchemePage';
 import EditKnowledgePage from './pages/admin/EditKnowledgePage';
 import EditSchemePage from './pages/admin/EditSchemePage';
 
+// const PrivateRoute = ({ children, adminOnly = false }) => {
+//   const token = localStorage.getItem('token');
+//   const userType = localStorage.getItem('userType');
+  
+//   if (!token) {
+//     return <Navigate to="/login" />;
+//   }
+  
+//   if (adminOnly && userType !== 'admin') {
+//     return <Navigate to="/" />;
+//   }
+  
+//   return children;
+// };
+
+import { useAuth } from './contexts/AuthContext';
+
 const PrivateRoute = ({ children, adminOnly = false }) => {
-  const token = localStorage.getItem('token');
-  const userType = localStorage.getItem('userType');
-  
-  if (!token) {
-    return <Navigate to="/login" />;
+  const { loading, isAuthenticated, isAdmin } = useAuth();
+
+  if (loading) {
+    return <div>Loading...</div>;
   }
-  
-  if (adminOnly && userType !== 'admin') {
-    return <Navigate to="/" />;
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
   }
-  
+
+  if (adminOnly && !isAdmin) {
+    return <Navigate to="/" replace />;
+  }
+
   return children;
 };
 

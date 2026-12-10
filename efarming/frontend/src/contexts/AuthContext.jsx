@@ -134,7 +134,7 @@ export const AuthProvider = ({ children }) => {
       // Always clear local storage and redirect
       clearAuth();
       toast.success('Logged out successfully');
-      navigate('/login');
+      navigate('/');
     }
   };
 
