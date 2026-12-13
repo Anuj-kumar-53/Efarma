@@ -16,10 +16,10 @@ const getCurrentWeather = async (req, res) => {
         const latitude = parseFloat(lat);
         const longitude = parseFloat(lon);
         
-        if (isNaN(latitude) || isNaN(longitude)) {
+        if (isNaN(latitude) || isNaN(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
             return res.status(400).json({
                 success: false,
-                message: 'Latitude and longitude must be valid numbers'
+                message: 'Latitude must be between -90 and 90 and longitude between -180 and 180'
             });
         }
 
@@ -53,14 +53,14 @@ const getWeatherForecast = async (req, res) => {
         const latitude = parseFloat(lat);
         const longitude = parseFloat(lon);
         
-        if (isNaN(latitude) || isNaN(longitude)) {
+        if (isNaN(latitude) || isNaN(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
             return res.status(400).json({
                 success: false,
-                message: 'Latitude and longitude must be valid numbers'
+                message: 'Latitude must be between -90 and 90 and longitude between -180 and 180'
             });
         }
 
-        const forecastData = await weatherService.getWeatherForecast(latitude, longitude);
+        const forecastData = await weatherService.getWeatherForecast(latitude, longitude, days);
         
         res.status(200).json({
             success: true,
